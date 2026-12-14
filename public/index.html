@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Offline-first Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL WORKSPACE</p>
+        <h1>Трекер задач</h1>
+        <p class="subtitle">Работает даже без подключения к интернету</p>
+      </div>
+      <span id="network-status" class="network-badge offline">● Офлайн</span>
+    </header>
+
+    <section class="toolbar card">
+      <div class="queue-info">
+        <span class="muted">В очереди на отправку</span>
+        <strong id="queue-count">0</strong>
+      </div>
+      <button id="sync-button" class="button button-secondary" type="button">↻ Синхронизировать сейчас</button>
+    </section>
+
+    <section class="card create-card">
+      <h2>Новая задача</h2>
+      <form id="task-form">
+        <label for="task-title">Название задачи</label>
+        <div class="form-row">
+          <input id="task-title" name="title" maxlength="160" placeholder="Например, подготовить отчёт" required>
+          <select id="task-priority" name="priority" aria-label="Приоритет">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Обычный</option>
+            <option value="high">Высокий</option>
+          </select>
+          <button class="button button-primary" type="submit">Добавить</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR LIST</p><h2>Мои задачи</h2></div>
+        <span id="task-total" class="muted">0 задач</span>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state">Пока задач нет. Добавьте первую — она сохранится локально.</p>
+    </section>
+
+    <section class="card log-card">
+      <div class="section-heading compact"><h2>Журнал синхронизации</h2><button id="clear-log" class="text-button" type="button">Очистить</button></div>
+      <ul id="sync-log" class="sync-log"><li>Приложение готово к работе.</li></ul>
+    </section>
+    <footer>Данные сначала сохраняются на устройстве, затем отправляются на сервер.</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
